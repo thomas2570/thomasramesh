@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Folder, ArrowRight } from 'lucide-react';
+import { ExternalLink, Folder, ArrowRight, Download } from 'lucide-react';
 import { FaGithub as Github } from 'react-icons/fa';
 
 const Projects = () => {
@@ -21,6 +21,14 @@ const Projects = () => {
       image: "/eduflow.jpg"
     },
     {
+      title: "Vibly Chat",
+      desc: "A privacy-first, real-time messaging platform for Web and Android featuring on-device End-to-End Encryption (ECDH P-256 / AES-256-GCM), 24-hour auto-deleting chats and stories, group chats with admin controls, voice notes, and a React Native + Expo Android app with OTA updates.",
+      tech: ["PHP", "PostgreSQL", "React Native", "Expo", "Pusher", "Web Crypto"],
+      live: "https://vibly-chat.vercel.app/",
+      apk: "https://vibly-chat.vercel.app/download-app",
+      image: "/vibly.png"
+    },
+    {
       title: "AgilePlatform — Multi-Tenant SaaS",
       desc: "An enterprise-grade, multi-tenant agile project management and issue-tracking platform built for high-performance software engineering teams. Designed with strict cryptographic tenant isolation, customizable Kanban boards, sprint lifecycle management, burndown analytics, tamper-proof audit trails, outbound HMAC-SHA256 signed webhooks, automated transactional email invitations, and a dual-currency (USD $ / INR ₹) Stripe billing engine.",
       tech: ["Python", "Django", "React", "PostgreSQL", "Celery", "Stripe"],
@@ -29,12 +37,12 @@ const Projects = () => {
       image: "/agileplatform.png"
     },
     {
-      title: "Vibly Chat",
-      desc: "A secure, real-time messaging application engineered with end-to-end encryption via Web Crypto API (ECDH / AES-256-GCM), Pusher WebSockets, and a serverless PHP backend.",
-      tech: ["PHP", "WebSocket", "Web Crypto", "Vanilla CSS"],
-      github: "https://github.com/thomas2570/vibly-chat",
-      live: "https://vibly-chat.vercel.app/",
-      image: "/vibly.png"
+      title: "Valenzy",
+      desc: "An interactive chemistry learning platform featuring 118 detailed elements, 3D atomic structures and molecule builder, a virtual chemistry lab, chemical equation balancing, molar mass & gas laws calculators, quizzes, and leaderboards.",
+      tech: ["React", "Three.js", "Tailwind CSS", "Firebase", "Supabase", "Vite"],
+      github: "https://github.com/thomas2570/Valenzy",
+      live: "https://valenzy.vercel.app/",
+      image: "/valenzy.png"
     }
   ];
 
@@ -60,7 +68,7 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-white/30 transition-all duration-300 flex flex-col h-full"
+              className={`group relative bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 hover:border-white/30 transition-all duration-300 flex flex-col h-full ${idx === projects.length - 1 && projects.length % 2 !== 0 ? 'md:col-span-2 md:max-w-[calc(50%-0.75rem)] md:mx-auto w-full' : ''}`}
             >
               {/* Project Image */}
               <div className="w-full h-48 md:h-56 bg-[#121212] rounded-xl mb-6 overflow-hidden relative border border-white/5 group-hover:border-white/20 transition-colors">
@@ -73,13 +81,18 @@ const Projects = () => {
                 {/* Overlay Links */}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm">
                   {project.github && (
-                    <a href={project.github} className="w-12 h-12 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all hover:scale-110" target="_blank" rel="noreferrer">
+                    <a href={project.github} title="View Source on GitHub" aria-label="View Source on GitHub" className="w-12 h-12 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all hover:scale-110" target="_blank" rel="noreferrer">
                       <Github className="w-5 h-5" />
                     </a>
                   )}
                   {project.live && (
-                    <a href={project.live} className="w-12 h-12 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all hover:scale-110" target="_blank" rel="noreferrer">
+                    <a href={project.live} title="Visit Website" aria-label="Visit Website" className="w-12 h-12 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all hover:scale-110" target="_blank" rel="noreferrer">
                       <ExternalLink className="w-5 h-5" />
+                    </a>
+                  )}
+                  {project.apk && (
+                    <a href={project.apk} title="Download APK" aria-label="Download APK" className="w-12 h-12 rounded-full bg-black/50 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all hover:scale-110" target="_blank" rel="noreferrer">
+                      <Download className="w-5 h-5" />
                     </a>
                   )}
                 </div>
@@ -98,6 +111,31 @@ const Projects = () => {
                   </li>
                 ))}
               </ul>
+
+              {project.apk && (
+                <div className="flex flex-wrap gap-3 mt-5 pt-4 border-t border-white/10">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-black bg-white rounded-xl hover:bg-gray-200 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Visit Website
+                    </a>
+                  )}
+                  <a
+                    href={project.apk}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-white bg-white/5 border border-white/15 rounded-xl hover:bg-white/10 transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Download APK
+                  </a>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>

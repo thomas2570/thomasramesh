@@ -16,16 +16,16 @@ const About = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1] mb-8">
-              Code, Coffee, and <br/>
-              <span className="text-gray-500">Building the Future.</span>
+              Turning Ideas into <br/>
+              <span className="text-gray-500">Scalable Products.</span>
             </h2>
             
-            <div className="space-y-6 text-gray-400 text-lg leading-relaxed font-sans">
+            <div className="space-y-5 text-gray-400 text-lg leading-relaxed font-sans">
               <p>
-                I am a Software Engineer with a strong entrepreneurial mindset, deeply focused on the startup ecosystem. I think like a startup, constantly envisioning and building scalable products from the ground up. I have already successfully contributed to one startup, and I am currently actively building my second.
+                I'm a Full-Stack Software Engineer with a founder's mindset—focused on taking ideas from zero to production. From co-founding <span className="text-white font-medium">Gohyred</span> to shipping real-time encrypted apps and multi-tenant SaaS platforms, I build software that solves real problems.
               </p>
               <p>
-                Rather than just focusing on theoretical problem-solving, I dedicate myself to crafting real-world problem solutions. I specialize in building solid technical foundations, bringing innovative ideas to life, and engineering products that create tangible impact.
+                I prioritize clean architecture, fast execution, and user-first design—engineering reliable systems built to scale.
               </p>
             </div>
 
@@ -60,19 +60,19 @@ const About = () => {
               <ul className="space-y-6">
                 <li className="flex gap-4">
                   <span className="text-white font-mono opacity-50">01</span>
-                  <p className="text-gray-300">Startup Building & Strategy</p>
+                  <p className="text-gray-300">0-to-1 Product Engineering</p>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-white font-mono opacity-50">02</span>
-                  <p className="text-gray-300">Product Development</p>
+                  <p className="text-gray-300">Full-Stack & Mobile Systems</p>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-white font-mono opacity-50">03</span>
-                  <p className="text-gray-300">Real-World Problem Solutions</p>
+                  <p className="text-gray-300">Scalable Cloud Architecture</p>
                 </li>
                 <li className="flex gap-4">
                   <span className="text-white font-mono opacity-50">04</span>
-                  <p className="text-gray-300">Foundation & Architecture</p>
+                  <p className="text-gray-300">Startup Execution & Strategy</p>
                 </li>
               </ul>
             </div>
